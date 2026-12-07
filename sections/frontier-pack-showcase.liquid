@@ -1,0 +1,365 @@
+{{ 'section-frontier-pack.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'outdexo-frontier-react.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .frontier-pack__inner {
+    --fp-padding-top: {{ section.settings.padding_top }}px;
+    --fp-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<section class="frontier-pack color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width frontier-pack__inner">
+    <div class="frontier-pack__header{% if section.settings.header_alignment == 'center' %} frontier-pack__header--center{% endif %}">
+      {%- if section.settings.status_badge != blank -%}
+        <span class="frontier-pack__badge">
+          <span class="frontier-pack__badge-dot" aria-hidden="true"></span>
+          {{ section.settings.status_badge | escape }}
+        </span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="frontier-pack__heading {{ section.settings.heading_size }}">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="frontier-pack__subtext rte">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <script type="application/json" id="FrontierPackData-{{ section.id }}">
+        {
+          "waitlistId": "FrontierPackEmail-{{ section.id }}",
+          "items": [
+            {%- for block in section.blocks -%}
+              {
+                "tag": {{ block.settings.category_tag | json }},
+                "title": {{ block.settings.title | json }},
+                "description": {{ block.settings.description | json }},
+                "image": {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 600 | json }}{% else %}null{% endif %}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+      <div
+        data-outdexo-frontier-root
+        data-data-id="FrontierPackData-{{ section.id }}"
+      >
+        <div class="frontier-pack__grid">
+          {%- for block in section.blocks -%}
+            <article class="frontier-pack__card" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <div class="frontier-pack__card-media">
+                  {{
+                    block.settings.image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300, 450, 600',
+                      alt: block.settings.title | escape
+                  }}
+                </div>
+              {%- endif -%}
+
+              <div class="frontier-pack__card-top">
+                <span class="frontier-pack__card-number">0{{ forloop.index }}</span>
+                {%- if block.settings.category_tag != blank -%}
+                  <span class="frontier-pack__card-tag">{{ block.settings.category_tag | escape }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="frontier-pack__card-title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <p class="frontier-pack__card-desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="frontier-pack__footer">
+      <div class="frontier-pack__status">
+        {%- if section.settings.availability_heading != blank -%}
+          <h3 class="frontier-pack__status-title">{{ section.settings.availability_heading | escape }}</h3>
+        {%- endif -%}
+
+        {%- if section.settings.availability_note != blank -%}
+          <p class="frontier-pack__status-note">{{ section.settings.availability_note | escape }}</p>
+        {%- endif -%}
+
+        <div class="frontier-pack__actions">
+          <span class="frontier-pack__unavailable-pill" role="status" aria-disabled="true">
+            {{ section.settings.unavailable_label | escape }}
+          </span>
+
+          {%- if section.settings.secondary_button_label != blank and section.settings.secondary_button_link != blank -%}
+            <a href="{{ section.settings.secondary_button_link }}" class="button button--secondary">
+              {{ section.settings.secondary_button_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if section.settings.show_waitlist_form -%}
+        <div class="frontier-pack__waitlist">
+          {%- assign waitlist_form_id = 'FrontierPackWaitlist-' | append: section.id -%}
+          {%- form 'customer', id: waitlist_form_id, class: 'frontier-pack__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter,frontier-pack-waitlist">
+
+            <label class="frontier-pack__waitlist-label" for="FrontierPackEmail-{{ section.id }}">
+              {{ section.settings.waitlist_label | escape }}
+            </label>
+
+            <div class="frontier-pack__form-row">
+              <input
+                id="FrontierPackEmail-{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                class="frontier-pack__input"
+                value="{{ form.email }}"
+                aria-required="true"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                placeholder="{{ section.settings.waitlist_placeholder | escape }}"
+                required
+              >
+              <button type="submit" class="frontier-pack__submit" name="commit">
+                {{ section.settings.waitlist_button_label | escape }}
+              </button>
+            </div>
+
+            {%- if form.posted_successfully? -%}
+              <p class="frontier-pack__message frontier-pack__message--success" tabindex="-1" autofocus>
+                You are on the Frontier Pack early access list. We will notify you first when sourcing and fulfillment are finalized.
+              </p>
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <p class="frontier-pack__message frontier-pack__message--error">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}.
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Frontier Pack Showcase",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "status_badge",
+      "label": "Status badge",
+      "default": "SIGNATURE 5-ITEM KIT — COMING SOON"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Five-Item Frontier Pack"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Our flagship five-piece outdoor system engineered for winter alpine runs, backcountry fishing, and rugged American wilderness travel.</p>"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left",
+      "label": "Header alignment"
+    },
+    {
+      "type": "text",
+      "id": "availability_heading",
+      "label": "Availability heading",
+      "default": "Not Yet Available for Purchase"
+    },
+    {
+      "type": "textarea",
+      "id": "availability_note",
+      "label": "Availability note",
+      "default": "We are currently finalizing sourcing, pricing, and fulfillment to ensure every piece meets Outdexo standards. Join the waitlist to be notified first at launch."
+    },
+    {
+      "type": "text",
+      "id": "unavailable_label",
+      "label": "Unavailable status button text",
+      "default": "Unavailable for Purchase — Coming Soon"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "View Pack Details"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_waitlist_form",
+      "label": "Show early access waitlist form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "waitlist_label",
+      "label": "Waitlist form label",
+      "default": "Get Early Access to the First Drop"
+    },
+    {
+      "type": "text",
+      "id": "waitlist_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "waitlist_button_label",
+      "label": "Submit button label",
+      "default": "Notify Me"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pack_item",
+      "name": "Pack Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Item image"
+        },
+        {
+          "type": "text",
+          "id": "category_tag",
+          "label": "Category tag",
+          "default": "Core Gear"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Item title",
+          "default": "Frontier Field Shell"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Item description",
+          "default": "Weather-resistant outer layer built for cold mountain air and wind."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Frontier Pack Showcase",
+      "blocks": [
+        {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Outerwear",
+            "title": "All-Weather Field Layer",
+            "description": "Rugged cold-weather protection designed for mountain ridges and winter conditions."
+          }
+        },
+        {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Thermal",
+            "title": "Insulated Mid-Layer",
+            "description": "Breathable warmth for early-morning river runs, ski lifts, and backcountry trails."
+          }
+        },
+        {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Carry",
+            "title": "Expedition Daypack",
+            "description": "Heavy-duty canvas and weatherproof storage built to haul daily essentials."
+          }
+        },
+        {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Hydration",
+            "title": "Insulated Trail Vessel",
+            "description": "Double-wall stainless steel built to keep drinks hot on the slopes or cold in the desert."
+          }
+        },
+        {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Headwear",
+            "title": "Frontier Cold-Weather Beanie",
+            "description": "Heavy-knit warmth finished with the signature Outdexo heritage patch."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

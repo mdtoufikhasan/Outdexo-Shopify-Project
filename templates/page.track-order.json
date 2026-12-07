@@ -1,0 +1,78 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "track_hero": {
+      "type": "rich-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "ORDER STATUS",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRACK YOUR ORDER",
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>As soon as your Outdexo order leaves our warehouse, we send a shipping confirmation email with your live carrier tracking link. You can also sign in to your Outdexo account to view order history and delivery updates.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Sign In to View Orders",
+            "button_link": "/account",
+            "button_style_secondary": false,
+            "button_label_2": "Shipping & Returns Info",
+            "button_link_2": "/pages/shipping-returns",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "track_help": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "NEED HELP WITH AN ORDER? SEND US YOUR ORDER NUMBER",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "track_hero",
+    "track_help"
+  ]
+}

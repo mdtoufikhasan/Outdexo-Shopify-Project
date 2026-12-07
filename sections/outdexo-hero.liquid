@@ -1,0 +1,241 @@
+{{ 'section-outdexo-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'outdexo-hero-gsap.js' | asset_url }}" defer="defer"></script>
+
+<section class="outdexo-hero" data-outdexo-hero aria-label="Featured Outdoor Lifestyle">
+  <div class="outdexo-hero__slides" aria-hidden="true">
+    {%- for block in section.blocks -%}
+      {%- assign fallback_img = 'outdexo-hero-winter.jpg' -%}
+      {%- if forloop.index == 2 -%}
+        {%- assign fallback_img = 'outdexo-hero-snowboard.jpg' -%}
+      {%- elsif forloop.index == 3 -%}
+        {%- assign fallback_img = 'outdexo-hero-mountains.jpg' -%}
+      {%- endif -%}
+
+      <div
+        class="outdexo-hero__slide-bg{% if forloop.first %} is-active{% endif %}"
+        data-hero-bg="{{ forloop.index0 }}"
+      >
+        {%- if block.settings.image != blank -%}
+          {%- assign img_loading = 'lazy' -%}
+          {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+          {{
+            block.settings.image
+            | image_url: width: 2400
+            | image_tag:
+              class: 'outdexo-hero__img',
+              widths: '750, 1100, 1500, 1920, 2400',
+              sizes: '100vw',
+              loading: img_loading,
+              alt: block.settings.heading_line_1 | escape
+          }}
+        {%- else -%}
+          <img
+            src="{{ fallback_img | asset_url }}"
+            alt="{{ block.settings.heading_line_1 | escape }}"
+            class="outdexo-hero__img"
+            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+          >
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="outdexo-hero__overlay" aria-hidden="true">&nbsp;</div>
+
+  <div class="outdexo-hero__content-wrap">
+    {%- for block in section.blocks -%}
+      <div
+        class="outdexo-hero__slide-content{% if forloop.first %} is-active{% endif %}"
+        data-hero-content="{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.eyebrow != blank -%}
+          <div class="outdexo-hero__eyebrow" data-hero-reveal>
+            <span>{{ block.settings.eyebrow | escape }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if forloop.first -%}
+          <h1 class="outdexo-hero__heading" data-hero-reveal>
+            <span>{{ block.settings.heading_line_1 | escape }}</span>
+            {%- if block.settings.heading_accent != blank -%}
+              <span class="outdexo-hero__heading-accent">{{ block.settings.heading_accent | escape }}</span>
+            {%- endif -%}
+          </h1>
+        {%- else -%}
+          <h2 class="outdexo-hero__heading" data-hero-reveal>
+            <span>{{ block.settings.heading_line_1 | escape }}</span>
+            {%- if block.settings.heading_accent != blank -%}
+              <span class="outdexo-hero__heading-accent">{{ block.settings.heading_accent | escape }}</span>
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if block.settings.subtext != blank -%}
+          <p class="outdexo-hero__subtext" data-hero-reveal>
+            {{ block.settings.subtext | escape }}
+          </p>
+        {%- endif -%}
+
+        <div class="outdexo-hero__actions" data-hero-reveal>
+          {%- if block.settings.primary_button_label != blank -%}
+            <a
+              href="{{ block.settings.primary_button_link | default: '/collections/all' }}"
+              class="outdexo-hero__btn-primary"
+            >
+              <span>{{ block.settings.primary_button_label | escape }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if block.settings.secondary_button_label != blank -%}
+            <a
+              href="{{ block.settings.secondary_button_link | default: '/pages/frontier-pack' }}"
+              class="outdexo-hero__btn-secondary"
+            >
+              <span>{{ block.settings.secondary_button_label | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="outdexo-hero__dots" role="tablist" aria-label="Hero slides">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          aria-label="Slide {{ forloop.index }}"
+          class="outdexo-hero__dot{% if forloop.first %} is-active{% endif %}"
+          data-hero-tab="{{ forloop.index0 }}"
+        >
+          <span class="visually-hidden">Slide {{ forloop.index }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Outdexo 100vh Hero Slider",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 5,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide background photo"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Bottom tab label",
+          "default": "Alpine Skiing"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow text",
+          "default": "AMERICAN OUTDOOR LIFESTYLE • WINTER SEASON"
+        },
+        {
+          "type": "text",
+          "id": "heading_line_1",
+          "label": "Heading line 1",
+          "default": "BUILT FOR THE AMERICAN"
+        },
+        {
+          "type": "text",
+          "id": "heading_accent",
+          "label": "Heading amber accent line",
+          "default": "FRONTIER"
+        },
+        {
+          "type": "textarea",
+          "id": "subtext",
+          "label": "Subheading",
+          "default": "Crafted for snow-covered peaks, cold-water rivers, deep forests, and untamed wilderness. Lifestyle first — gear that earns its place."
+        },
+        {
+          "type": "text",
+          "id": "primary_button_label",
+          "label": "Primary button label",
+          "default": "Shop Essential Gear"
+        },
+        {
+          "type": "url",
+          "id": "primary_button_link",
+          "label": "Primary button link"
+        },
+        {
+          "type": "text",
+          "id": "secondary_button_label",
+          "label": "Secondary button label",
+          "default": "5-Item Frontier Pack • Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "secondary_button_link",
+          "label": "Secondary button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Outdexo 100vh Hero Slider",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "tab_label": "Alpine Skiing",
+            "eyebrow": "AMERICAN OUTDOOR LIFESTYLE • WINTER SEASON",
+            "heading_line_1": "BUILT FOR THE AMERICAN",
+            "heading_accent": "FRONTIER",
+            "subtext": "Crafted for snow-covered peaks, cold-water rivers, deep forests, and untamed wilderness. Lifestyle first — gear that earns its place.",
+            "primary_button_label": "Shop Essential Gear",
+            "secondary_button_label": "5-Item Frontier Pack • Coming Soon"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "tab_label": "Winter Snowboarding",
+            "eyebrow": "BACKCOUNTRY READY • COLD-WEATHER LAYERS",
+            "heading_line_1": "OWN THE WINTER",
+            "heading_accent": "BACKCOUNTRY",
+            "subtext": "Rugged cold-weather apparel built for fresh powder, steep ridgelines, and long days above the treeline.",
+            "primary_button_label": "Shop Winter Gear",
+            "secondary_button_label": "Join Frontier Pack Waitlist"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "tab_label": "American Wilderness",
+            "eyebrow": "MOUNTAINS • FORESTS • COLD-WATER RIVERS",
+            "heading_line_1": "ROOTED IN THE",
+            "heading_accent": "WILDERNESS",
+            "subtext": "From high mountain passes to quiet fishing rivers at dawn, Outdexo stands for authentic American outdoor heritage.",
+            "primary_button_label": "Read Our Story",
+            "secondary_button_label": "Explore Frontier Pack"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

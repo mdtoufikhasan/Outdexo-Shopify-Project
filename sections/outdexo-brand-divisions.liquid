@@ -1,0 +1,136 @@
+{{ 'section-brand-divisions.css' | asset_url | stylesheet_tag }}
+
+<section class="outdexo-divisions" aria-label="Outdexo Outdoor Divisions">
+  <div class="outdexo-divisions__grid">
+    {%- for block in section.blocks -%}
+      {%- assign fallback_img = 'outdexo-hero-snowboard.jpg' -%}
+      {%- if forloop.index == 2 -%}{%- assign fallback_img = 'editorial-forest.jpg' -%}{%- endif -%}
+      {%- if forloop.index == 3 -%}{%- assign fallback_img = 'cat-frontier-pack.jpg' -%}{%- endif -%}
+
+      <article class="outdexo-division-card" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'outdexo-division-card__img',
+              widths: '600, 900, 1200',
+              loading: 'lazy',
+              alt: block.settings.division_name | escape
+          }}
+        {%- else -%}
+          <img
+            src="{{ fallback_img | asset_url }}"
+            alt="{{ block.settings.division_name | escape }}"
+            class="outdexo-division-card__img"
+            loading="lazy"
+          >
+        {%- endif -%}
+
+        <span class="outdexo-division-card__scrim" aria-hidden="true">&nbsp;</span>
+
+        <div class="outdexo-division-card__header">
+          <img
+            src="{{ 'outdexo-logo.png' | asset_url }}"
+            alt=""
+            class="outdexo-division-card__emblem"
+            width="44"
+            height="31"
+            loading="lazy"
+            aria-hidden="true"
+          >
+          <div class="outdexo-division-card__brand-stack">
+            <span class="outdexo-division-card__brand">{{ block.settings.brand_eyebrow | default: 'OUTDEXO' | escape }}</span>
+            <h2 class="outdexo-division-card__name">{{ block.settings.division_name | escape }}</h2>
+          </div>
+        </div>
+
+        <div class="outdexo-division-card__footer">
+          <a
+            href="{{ block.settings.button_link | default: '/collections/all' }}"
+            class="outdexo-division-card__btn q-circle-btn"
+          >
+            {{ block.settings.button_label | default: 'SHOP NOW' | escape }}
+          </a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Divisions (3-Col)",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "division",
+      "name": "Brand Division Panel",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Panel background photo"
+        },
+        {
+          "type": "text",
+          "id": "brand_eyebrow",
+          "label": "Brand eyebrow",
+          "default": "OUTDEXO"
+        },
+        {
+          "type": "text",
+          "id": "division_name",
+          "label": "Division title",
+          "default": "ALPINE"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Divisions (3-Col)",
+      "blocks": [
+        {
+          "type": "division",
+          "settings": {
+            "brand_eyebrow": "OUTDEXO",
+            "division_name": "ALPINE",
+            "button_label": "SHOP WINTER"
+          }
+        },
+        {
+          "type": "division",
+          "settings": {
+            "brand_eyebrow": "OUTDEXO",
+            "division_name": "WILDERNESS",
+            "button_label": "SHOP OUTDOOR"
+          }
+        },
+        {
+          "type": "division",
+          "settings": {
+            "brand_eyebrow": "OUTDEXO",
+            "division_name": "FRONTIER PACK",
+            "button_label": "COMING SOON • WAITLIST"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

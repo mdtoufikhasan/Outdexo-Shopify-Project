@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Outdexo Owner's Picks — Born Primitive Inspired 4th Homepage Section
+   ========================================================================== */
+
+.outdexo-owners-picks {
+  background-color: #FFFFFF;
+  color: #222222;
+  padding: 0 0 6.8rem;
+}
+
+.outdexo-owners-picks__inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .outdexo-owners-picks__inner {
+    padding: 0 4.8rem;
+  }
+}
+
+.outdexo-owners-picks__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 2.8rem;
+}
+
+.outdexo-owners-picks__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.4rem, 2.8vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #222222;
+}
+
+.outdexo-owners-picks__tabs {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.outdexo-owners-picks__tab {
+  min-width: 11.5rem;
+  padding: 1rem 1.8rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background-color: #FFFFFF;
+  color: #222222;
+  border: 1px solid #222222;
+  cursor: pointer;
+}
+
+.outdexo-owners-picks__tab + .outdexo-owners-picks__tab {
+  margin-left: -1px;
+}
+
+.outdexo-owners-picks__tab.is-active {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+.outdexo-owners-picks__grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.8rem;
+}
+
+@media screen and (min-width: 600px) {
+  .outdexo-owners-picks__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .outdexo-owners-picks__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.8rem;
+  }
+}
+
+/* Born Primitive Minimalist Studio Product Card */
+.outdexo-pick-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #F5F2EB;
+  text-decoration: none;
+  color: #222222;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.outdexo-pick-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(34, 34, 34, 0.08);
+}
+
+.outdexo-pick-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background-color: #E7E3DA;
+}
+
+.outdexo-pick-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.outdexo-pick-card:hover .outdexo-pick-card__img {
+  transform: scale(1.05);
+}
+
+.outdexo-pick-card__info {
+  padding: 1.8rem 1.8rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 1.4rem;
+}
+
+.outdexo-pick-card__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #222222;
+}
+
+.outdexo-pick-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.outdexo-pick-card__price {
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(34, 34, 34, 0.85);
+}
+
+.outdexo-pick-card__link {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #222222;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.outdexo-pick-card:hover .outdexo-pick-card__link {
+  color: #E88A24;
+  text-decoration-color: #E88A24;
+}

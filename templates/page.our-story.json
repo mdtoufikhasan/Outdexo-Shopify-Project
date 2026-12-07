@@ -1,0 +1,201 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "OUR STORY",
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "Rooted in the American wilderness. Built for those who answer the call of mountains, rivers, and winter trails.",
+            "text_style": "subtitle"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "story_mission": {
+      "type": "rich-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "THE OUTDEXO ETHOS",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "MORE THAN MERCHANDISE — A FRONTIER WAY OF LIFE",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Outdexo was created to stand apart from disposable trends. Inspired by the rugged beauty of America's forests, snow-capped peaks, cold mountain rivers, and open high deserts, we craft outdoor lifestyle apparel with purpose, grit, and modern utility.</p><p>Whether you are carving fresh powder, wading into icy trout waters at sunrise, or setting out into the backcountry, Outdexo is made to move with you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "story_pillars": {
+      "type": "multicolumn",
+      "blocks": {
+        "pillar_1": {
+          "type": "column",
+          "settings": {
+            "title": "Rugged Durability",
+            "text": "<p>Every silhouette is selected and designed to hold up against real weather, travel, and everyday outdoor wear.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "pillar_2": {
+          "type": "column",
+          "settings": {
+            "title": "American Frontier Spirit",
+            "text": "<p>Our palette of charcoal, ember amber, ranger green, and desert tan reflects the landscapes that inspire us.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "pillar_3": {
+          "type": "column",
+          "settings": {
+            "title": "Purpose-Built Gear",
+            "text": "<p>From core individual apparel to our upcoming 5-item Frontier Pack, nothing launches until it earns its place.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "title": "WHAT WE STAND FOR",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "Explore Our Gear",
+        "button_link": "shopify://collections/all",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "story_wilderness": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "THE NEXT CHAPTER",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "THE 5-ITEM FRONTIER PACK",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our flagship kit is currently in development as we finalize sourcing and fulfillment. Join the early access list to follow the journey and be first in line at launch.</p>",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore Frontier Pack",
+            "button_link": "/pages/frontier-pack",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-4",
+        "color_scheme": "scheme-4",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "story_hero",
+    "story_mission",
+    "story_pillars",
+    "story_wilderness"
+  ]
+}

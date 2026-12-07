@@ -1,0 +1,116 @@
+{{ 'section-editorial-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'outdexo-editorial-banner-react.js' | asset_url }}" defer="defer"></script>
+
+<section class="outdexo-editorial">
+  <script type="application/json" id="OutdexoEditorialData-{{ section.id }}">
+    {
+      "slides": [
+        {%- for block in section.blocks -%}
+          {%- assign fallback_img = 'editorial-forest.jpg' -%}
+          {%- if forloop.index == 2 -%}{%- assign fallback_img = 'editorial-campfire.jpg' -%}{%- endif -%}
+          {%- if forloop.index == 3 -%}{%- assign fallback_img = 'editorial-river.jpg' -%}{%- endif -%}
+          {
+            "title": {{ block.settings.title | json }},
+            "subtitle": {{ block.settings.subtitle | json }},
+            "kicker": {{ block.settings.kicker | json }},
+            "description": {{ block.settings.description | json }},
+            "buttonLabel": {{ block.settings.button_label | json }},
+            "buttonLink": {{ block.settings.button_link | default: '/collections/all' | json }},
+            "image": {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1800 | json }}{% else %}{{ fallback_img | asset_url | json }}{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+
+  <div
+    data-outdexo-editorial-root
+    data-data-id="OutdexoEditorialData-{{ section.id }}"
+  >
+    {%- assign first_slide = section.blocks.first -%}
+    {%- if first_slide != blank -%}
+      <div class="outdexo-editorial__outer">
+        <div class="outdexo-editorial__frame" {{ first_slide.shopify_attributes }}>
+          {%- if first_slide.settings.image != blank -%}
+            {{ first_slide.settings.image | image_url: width: 1800 | image_tag: class: 'outdexo-editorial__img', loading: 'lazy', alt: first_slide.settings.title | escape }}
+          {%- else -%}
+            <img src="{{ 'editorial-forest.jpg' | asset_url }}" alt="{{ first_slide.settings.title | escape }}" class="outdexo-editorial__img" loading="lazy">
+          {%- endif -%}
+          <span class="outdexo-editorial__scrim" aria-hidden="true">&nbsp;</span>
+          <div class="outdexo-editorial__content">
+            <h2 class="outdexo-editorial__title">{{ first_slide.settings.title | escape }}</h2>
+            <p class="outdexo-editorial__subtitle-lockup">{{ first_slide.settings.subtitle | escape }}</p>
+            <p class="outdexo-editorial__kicker">{{ first_slide.settings.kicker | escape }}</p>
+            <p class="outdexo-editorial__desc">{{ first_slide.settings.description | escape }}</p>
+            <a href="{{ first_slide.settings.button_link | default: '/collections/all' }}" class="outdexo-editorial__btn">
+              {{ first_slide.settings.button_label | escape }}
+            </a>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Banner (React)",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 5,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Editorial Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background photo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Main title",
+          "default": "FRONTIER"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Collection lockup",
+          "default": "20 COLLECTION 26"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Small feature label",
+          "default": "WINTER OUTERWEAR & HOODIES"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Stay warm and comfortable from alpine mornings to campfire nights with rugged heavyweight layers built for the American outdoors."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "SHOP HOODIES"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Banner (React)"
+    }
+  ]
+}
+{% endschema %}

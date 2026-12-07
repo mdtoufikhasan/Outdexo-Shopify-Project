@@ -1,0 +1,117 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "policy_header": {
+      "type": "rich-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "OUTDEXO POLICIES",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "SHIPPING & RETURNS",
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Straightforward shipping timelines and hassle-free returns so you can gear up with confidence.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "policy_details": {
+      "type": "collapsible-content",
+      "blocks": {
+        "ship_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "U.S. Shipping Rates & Delivery Times",
+            "icon": "truck",
+            "row_content": "<p>We offer free standard U.S. shipping on orders over $75. Most orders process within 2–4 business days and arrive in 5–8 business days depending on your destination.</p>",
+            "page": ""
+          }
+        },
+        "ship_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Split Shipments",
+            "icon": "box",
+            "row_content": "<p>Because Outdexo pairs signature items with select made-to-order apparel, items in the same order may occasionally ship in separate packages at no extra shipping cost to you.</p>",
+            "page": ""
+          }
+        },
+        "ship_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "30-Day Returns & Exchanges",
+            "icon": "return",
+            "row_content": "<p>Unworn, unwashed merchandise in original condition may be returned or exchanged within 30 days of delivery. Contact our support team with your order number to initiate a return authorization.</p>",
+            "page": ""
+          }
+        },
+        "ship_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Damaged or Incorrect Items",
+            "icon": "check_mark",
+            "row_content": "<p>If your gear arrives damaged or with a defect, contact us within 7 days of delivery with photos and your order number. We will make it right quickly.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "ship_1",
+        "ship_2",
+        "ship_3",
+        "ship_4"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "DELIVERY & EXCHANGE DETAILS",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "policy_header",
+    "policy_details"
+  ]
+}

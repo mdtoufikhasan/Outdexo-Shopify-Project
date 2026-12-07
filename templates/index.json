@@ -1,0 +1,248 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ * Outdexo Homepage Template — Clean 5-Section Born Primitive Flow
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner": {
+      "type": "outdexo-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "tab_label": "Alpine Skiing",
+            "eyebrow": "AMERICAN OUTDOOR LIFESTYLE • WINTER SEASON",
+            "heading_line_1": "BUILT FOR THE AMERICAN",
+            "heading_accent": "FRONTIER",
+            "subtext": "Crafted for snow-covered peaks, cold-water rivers, deep forests, and untamed wilderness. Lifestyle first — gear that earns its place.",
+            "primary_button_label": "Shop Gear",
+            "primary_button_link": "shopify://collections/all",
+            "secondary_button_label": "Frontier Pack",
+            "secondary_button_link": "/pages/frontier-pack"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "tab_label": "Winter Snowboarding",
+            "eyebrow": "BACKCOUNTRY READY • COLD-WEATHER LAYERS",
+            "heading_line_1": "OWN THE WINTER",
+            "heading_accent": "BACKCOUNTRY",
+            "subtext": "Rugged cold-weather apparel built for fresh powder, steep ridgelines, and long days above the treeline.",
+            "primary_button_label": "Shop Winter",
+            "primary_button_link": "shopify://collections/all",
+            "secondary_button_label": "Frontier Waitlist",
+            "secondary_button_link": "/pages/frontier-pack"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "tab_label": "American Wilderness",
+            "eyebrow": "MOUNTAINS • FORESTS • COLD-WATER RIVERS",
+            "heading_line_1": "ROOTED IN THE",
+            "heading_accent": "WILDERNESS",
+            "subtext": "From high mountain passes to quiet fishing rivers at dawn, Outdexo stands for authentic American outdoor heritage.",
+            "primary_button_label": "Our Story",
+            "primary_button_link": "/pages/our-story",
+            "secondary_button_label": "Frontier Pack",
+            "secondary_button_link": "/pages/frontier-pack"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {}
+    },
+    "category_leaders": {
+      "type": "outdexo-category-leaders",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "HOODIES & SWEATSHIRTS",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/all",
+            "group": "winter",
+            "badge": "",
+            "is_coming_soon": false
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "TEES & LONG SLEEVES",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/all",
+            "group": "all",
+            "badge": "",
+            "is_coming_soon": false
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "HEADWEAR & FACE SHIELDS",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/all",
+            "group": "winter",
+            "badge": "",
+            "is_coming_soon": false
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "title": "OUTERWEAR & LAYERS",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/all",
+            "group": "winter",
+            "badge": "",
+            "is_coming_soon": false
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "title": "OUTDOOR ACCESSORIES",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/all",
+            "group": "all",
+            "badge": "",
+            "is_coming_soon": false
+          }
+        },
+        "cat_6": {
+          "type": "category",
+          "settings": {
+            "title": "THE FRONTIER PACK",
+            "button_label": "COMING SOON • JOIN WAITLIST",
+            "link": "/pages/frontier-pack",
+            "group": "winter",
+            "badge": "5-ITEM PACK • COMING SOON",
+            "is_coming_soon": true
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5",
+        "cat_6"
+      ],
+      "settings": {
+        "heading": "CATEGORY LEADERS",
+        "tab_1_label": "ALL GEAR",
+        "tab_2_label": "WINTER & PACK"
+      }
+    },
+    "editorial_banner": {
+      "type": "outdexo-editorial-banner",
+      "blocks": {
+        "ed_1": {
+          "type": "slide",
+          "settings": {
+            "title": "FRONTIER",
+            "subtitle": "20 COLLECTION 26",
+            "kicker": "WINTER OUTERWEAR & HOODIES",
+            "description": "Stay warm and ready from crisp mountain dawns to timberline trails with rugged heavyweight hoodies and cold-weather layers.",
+            "button_label": "SHOP HOODIES",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "ed_2": {
+          "type": "slide",
+          "settings": {
+            "title": "CAMPFIRE",
+            "subtitle": "20 WINTER 26",
+            "kicker": "HEADWEAR & FACE SHIELDS",
+            "description": "Engineered for freezing chairlifts, early-morning river runs, and starry nights around the fire.",
+            "button_label": "SHOP WINTER GEAR",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "ed_3": {
+          "type": "slide",
+          "settings": {
+            "title": "WILDERNESS",
+            "subtitle": "5-ITEM PACK",
+            "kicker": "THE FRONTIER PACK — COMING SOON",
+            "description": "Our signature five-piece outdoor system is currently in sourcing and fulfillment. Join the waitlist for early access.",
+            "button_label": "EXPLORE PACK",
+            "button_link": "/pages/frontier-pack"
+          }
+        }
+      },
+      "block_order": [
+        "ed_1",
+        "ed_2",
+        "ed_3"
+      ],
+      "settings": {}
+    },
+    "owners_picks": {
+      "type": "outdexo-owners-picks",
+      "settings": {
+        "heading": "OWNER'S PICKS",
+        "tab_1_label": "APPAREL",
+        "tab_2_label": "WINTER & GEAR"
+      }
+    },
+    "brand_divisions": {
+      "type": "outdexo-brand-divisions",
+      "blocks": {
+        "div_1": {
+          "type": "division",
+          "settings": {
+            "brand_eyebrow": "OUTDEXO",
+            "division_name": "ALPINE",
+            "button_label": "SHOP WINTER",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "div_2": {
+          "type": "division",
+          "settings": {
+            "brand_eyebrow": "OUTDEXO",
+            "division_name": "WILDERNESS",
+            "button_label": "SHOP OUTDOOR",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "div_3": {
+          "type": "division",
+          "settings": {
+            "brand_eyebrow": "OUTDEXO",
+            "division_name": "FRONTIER PACK",
+            "button_label": "COMING SOON • WAITLIST",
+            "button_link": "/pages/frontier-pack"
+          }
+        }
+      },
+      "block_order": [
+        "div_1",
+        "div_2",
+        "div_3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_banner",
+    "category_leaders",
+    "editorial_banner",
+    "owners_picks",
+    "brand_divisions"
+  ]
+}

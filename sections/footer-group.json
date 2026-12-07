@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ * Outdexo Born Primitive Inspired Footer Group
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "outdexo_footer": {
+      "type": "outdexo-footer",
+      "blocks": {
+        "col_shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "SHOP",
+            "menu": "",
+            "fallback_links": "Shop All | /collections/all\nWinter Gear | /collections/all\nSkiing & Snowboarding | /collections/all\nBackcountry Fishing | /collections/all\nOuterwear & Layers | /collections/all\nThe Frontier Pack (Coming Soon) | /pages/frontier-pack"
+          }
+        },
+        "col_support": {
+          "type": "link_list",
+          "settings": {
+            "heading": "SUPPORT",
+            "menu": "",
+            "fallback_links": "Contact Us | /pages/contact\nShipping & Returns | /pages/shipping-returns\nTrack Your Order | /pages/track-order\nFAQs | /pages/faq"
+          }
+        },
+        "col_company": {
+          "type": "link_list",
+          "settings": {
+            "heading": "COMPANY",
+            "menu": "",
+            "fallback_links": "Our Story | /pages/our-story\nThe Frontier Pack | /pages/frontier-pack\nThe Outdexo Journal | /blogs/news\nEarly Access Waitlist | /pages/frontier-pack"
+          }
+        },
+        "col_contact": {
+          "type": "contact_info",
+          "settings": {
+            "heading": "CONTACT",
+            "content": "<p><strong>OUTDEXO OUTDOOR CO.</strong><br/>Built for the American Frontier</p><p>Mon – Fri • 9 AM – 5 PM EST<br/>support@outdexo.com</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_shop",
+        "col_support",
+        "col_company",
+        "col_contact"
+      ],
+      "settings": {
+        "show_newsletter": true,
+        "newsletter_heading": "JOIN THE FRONTIER",
+        "newsletter_subheading": "Get early access to the 5-item Frontier Pack, winter gear releases, and stories from the American wilderness.",
+        "newsletter_placeholder": "Enter your email address",
+        "show_social": true,
+        "payment_enable": true,
+        "show_policy": true
+      }
+    }
+  },
+  "order": [
+    "outdexo_footer"
+  ]
+}

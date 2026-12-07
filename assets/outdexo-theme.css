@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Outdexo Brand Theme Layer — American Outdoor Lifestyle Aesthetic
+   Palette:
+     Charcoal:     #222222
+     Amber:        #E88A24
+     Off-white:    #F5F2EB
+     Ranger Green: #4B533B
+     Desert Tan:   #BBA581
+   ========================================================================== */
+
+:root {
+  --outdexo-charcoal: #222222;
+  --outdexo-amber: #E88A24;
+  --outdexo-amber-hover: #cf7617;
+  --outdexo-off-white: #F5F2EB;
+  --outdexo-ranger-green: #4B533B;
+  --outdexo-desert-tan: #BBA581;
+}
+
+/* Typography — Bold, rugged athletic/outdoor display */
+h1, h2, h3, .h0, .h1, .h2, .h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Announcement Bar — Rugged charcoal bar with subtle amber accent */
+.announcement-bar-section .utility-bar {
+  border-bottom: 2px solid var(--outdexo-amber);
+}
+
+.announcement-bar__message {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Header — Full-width dark charcoal header (Menu left, Logo center, Icons right) */
+.section-header {
+  z-index: 50 !important;
+}
+
+.header-wrapper {
+  border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+}
+
+.header.page-width,
+.announcement-bar-section .utility-bar__grid.page-width {
+  max-width: 100%;
+}
+
+@media screen and (min-width: 990px) {
+  .header.page-width {
+    padding-left: 3.6rem;
+    padding-right: 3.6rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+}
+
+.header__heading-link {
+  padding: 0.25rem 0;
+}
+
+.outdexo-logo-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+.outdexo-logo-img {
+  display: block;
+  width: 68px;
+  height: auto;
+  object-fit: contain;
+}
+
+.outdexo-footer-logo-wrapper {
+  margin-bottom: 1.6rem;
+}
+
+.outdexo-footer-logo {
+  width: 120px;
+  height: auto;
+}
+
+.header__heading-link .h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--outdexo-off-white);
+}
+
+.header__menu-item {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.header__menu-item:hover,
+.header__active-menu-item {
+  color: var(--outdexo-amber);
+}
+
+.header__menu-item:hover span,
+.header__active-menu-item {
+  text-decoration-color: var(--outdexo-amber);
+  text-underline-offset: 0.5rem;
+  text-decoration-thickness: 2px;
+}
+
+/* Buttons — Crisp, rugged CTA treatment */
+.button,
+.shopify-challenge__button,
+.customer button {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 1.3rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.button:not(.button--secondary):hover {
+  filter: brightness(0.92);
+}
+
+.button--secondary:hover {
+  border-color: var(--outdexo-amber);
+  color: var(--outdexo-amber);
+}
+
+/* Hero Banner — High-impact lifestyle presence */
+.banner__heading {
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+}
+
+.banner__text {
+  font-size: 1.7rem;
+  letter-spacing: 0.03em;
+  max-width: 62rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Multicolumn Pursuit Cards */
+.multicolumn-card__info h3 {
+  font-size: 1.9rem;
+  letter-spacing: 0.06em;
+}
+
+.multicolumn-card__info .link {
+  color: var(--outdexo-amber);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+}
+
+/* Product Cards — Clean editorial merchandising */
+.card__heading {
+  font-family: var(--font-body-family);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.price {
+  font-weight: 700;
+}
+
+/* Footer — Established outdoor brand presence */
+.footer {
+  border-top: 3px solid var(--outdexo-amber);
+}
+
+.footer-block__heading {
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--outdexo-amber);
+  margin-bottom: 1.6rem;
+}
+
+.footer-block__details-content .list-menu__item--link {
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+}
+
+.footer-block__details-content .list-menu__item--link:hover {
+  color: var(--outdexo-amber);
+  text-decoration: none;
+}
+
+.footer-block__newsletter .footer-block__heading {
+  color: var(--outdexo-off-white);
+}
+
+.footer__content-bottom {
+  border-top: 1px solid rgba(245, 242, 235, 0.14);
+}
+
+/* ==========================================================================
+   Cursor-Tracking Radial Circle-Wipe Hover Effect (All Storefront Buttons)
+   ========================================================================== */
+/* Base containment directly on every CTA button so React re-renders can NEVER lose overflow:hidden */
+.outdexo-hero__btn-primary,
+.outdexo-hero__btn-secondary,
+.outdexo-cat-card__btn,
+.outdexo-editorial__btn,
+.frontier-pack__submit,
+a.q-circle-btn,
+button.q-circle-btn,
+.q-circle-btn-el:not(.skip-to-content-link):not(.visually-hidden):not(.outdexo-cat-leaders__arrow):not(.outdexo-editorial__arrow) {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.outdexo-cat-leaders__arrow.q-circle-btn-el,
+.outdexo-editorial__arrow.q-circle-btn-el {
+  overflow: hidden !important;
+  isolation: isolate;
+  --q-hover-bg: #E88A24;
+  --q-hover-color: #FFFFFF;
+}
+
+.outdexo-cat-leaders__arrow.q-circle-btn-el:hover,
+.outdexo-editorial__arrow.q-circle-btn-el:hover {
+  transform: translateY(-50%) !important;
+}
+
+/* Amber primary buttons wipe to rugged Charcoal #222222 */
+.outdexo-hero__btn-primary.q-circle-btn-el,
+.frontier-pack__submit.q-circle-btn-el,
+.bg-amberbrand.q-circle-btn-el,
+.button:not(.button--secondary).q-circle-btn-el {
+  --q-hover-bg: #222222;
+  --q-hover-color: #F5F2EB;
+}
+
+/* Dark/white/outline buttons wipe to Outdexo Amber #E88A24 */
+.outdexo-hero__btn-secondary.q-circle-btn-el,
+.outdexo-cat-card__btn.q-circle-btn-el,
+.outdexo-editorial__btn.q-circle-btn-el,
+.button--secondary.q-circle-btn-el {
+  --q-hover-bg: #E88A24;
+  --q-hover-color: #FFFFFF;
+}
+
+/* Frontier Pack Coming Soon card button wipes to Charcoal + Amber text */
+.outdexo-cat-card__btn--coming.q-circle-btn-el {
+  --q-hover-bg: #222222;
+  --q-hover-color: #E88A24;
+}
+
+.q-btn-overlay {
+  display: flex !important;
+  position: absolute;
+  inset: -1px;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  padding: inherit;
+  pointer-events: none;
+  z-index: 2;
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--q-hover-bg, #E88A24);
+  color: var(--q-hover-color, #FFFFFF) !important;
+  will-change: clip-path;
+}
+
+.q-btn-overlay * {
+  color: inherit !important;
+  stroke: currentColor;
+}
+
+.q-circle-btn-el:hover .q-btn-overlay,
+.q-circle-btn-el:focus-visible .q-btn-overlay {
+  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+}
+
+.q-circle-btn-el:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--q-hover-bg, #E88A24) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-btn-overlay,
+  .q-circle-btn-el {
+    transition: none !important;
+  }
+}

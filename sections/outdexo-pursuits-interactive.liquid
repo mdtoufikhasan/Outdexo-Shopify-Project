@@ -1,0 +1,181 @@
+<script src="{{ 'outdexo-pursuits-react.js' | asset_url }}" defer="defer"></script>
+
+<section class="bg-white py-16 md:py-20">
+  <div class="page-width">
+    <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amberbrand m-0">
+          {{ section.settings.eyebrow | escape }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h1 m-0 text-charcoal">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.subtext != blank -%}
+        <p class="text-base text-charcoal/75 m-0">{{ section.settings.subtext | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <script type="application/json" id="OutdexoPursuitsData-{{ section.id }}">
+        {
+          "pursuits": [
+            {%- for block in section.blocks -%}
+              {
+                "title": {{ block.settings.title | json }},
+                "terrain": {{ block.settings.terrain | json }},
+                "description": {{ block.settings.description | json }},
+                "highlight": {{ block.settings.highlight | json }},
+                "linkLabel": {{ block.settings.link_label | json }},
+                "link": {{ block.settings.link | default: '/collections/all' | json }},
+                "image": {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1000 | json }}{% else %}null{% endif %}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+
+      <div
+        data-outdexo-pursuits-root
+        data-data-id="OutdexoPursuitsData-{{ section.id }}"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {%- for block in section.blocks -%}
+            <div class="p-6 bg-offwhite border border-charcoal/10 rounded-sm" {{ block.shopify_attributes }}>
+              <p class="text-xs font-bold uppercase tracking-widest text-amberbrand m-0 mb-2">{{ block.settings.terrain | escape }}</p>
+              <h3 class="text-xl font-bold uppercase text-charcoal m-0 mb-2">{{ block.settings.title | escape }}</h3>
+              <p class="text-sm text-charcoal/80 m-0">{{ block.settings.description | escape }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Outdexo Pursuits (React)",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "LIFESTYLE FIRST • AMERICAN WILDERNESS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUILT FOR EVERY PURSUIT"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subheading",
+      "default": "Select your terrain to explore how Outdexo equips you for winter slopes, cold-water rivers, and rugged trails."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pursuit",
+      "name": "Outdoor Pursuit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lifestyle photo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Pursuit title",
+          "default": "Skiing & Snowboarding"
+        },
+        {
+          "type": "text",
+          "id": "terrain",
+          "label": "Terrain badge",
+          "default": "WINTER • ALPINE PEAKS"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Cold-weather layers and insulated essentials engineered for crisp mountain air and winter descents."
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Field highlight note",
+          "default": "Recommended pairing: Insulated Mid-Layer + Cold-Weather Beanie"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Button label",
+          "default": "Shop Winter Gear"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Outdexo Pursuits (React)",
+      "blocks": [
+        {
+          "type": "pursuit",
+          "settings": {
+            "title": "Skiing & Snowboarding",
+            "terrain": "WINTER • ALPINE PEAKS",
+            "description": "Cold-weather layers and insulated essentials built for high elevation, fresh powder, and crisp winter ridgelines.",
+            "highlight": "Field Ready: Heavyweight warmth with clean athletic mobility on and off the slopes.",
+            "link_label": "Shop Winter Gear"
+          }
+        },
+        {
+          "type": "pursuit",
+          "settings": {
+            "title": "Backcountry Fishing",
+            "terrain": "COLD WATER • RIVERS & LAKES",
+            "description": "Rugged, weather-ready staples made for dawn river runs, icy trout streams, and long days on mountain water.",
+            "highlight": "Field Ready: Breathable, durable fabrics that handle wind, spray, and shifting temperatures.",
+            "link_label": "Explore Apparel"
+          }
+        },
+        {
+          "type": "pursuit",
+          "settings": {
+            "title": "Mountains & Forests",
+            "terrain": "TIMBERLINE • ALL-SEASON",
+            "description": "Dependable everyday outdoor clothing crafted to move seamlessly from deep forest trails to basecamp.",
+            "highlight": "Field Ready: Earth-toned charcoal, ranger green, and desert tan silhouettes built to last.",
+            "link_label": "Shop Essentials"
+          }
+        },
+        {
+          "type": "pursuit",
+          "settings": {
+            "title": "High Desert & Frontier",
+            "terrain": "OPEN TERRAIN • AMERICAN WEST",
+            "description": "Lightweight, rugged staples inspired by open skies, red rock canyons, and wide-open frontier landscapes.",
+            "highlight": "Field Ready: Built for sun-baked afternoons and sharp desert night drops.",
+            "link_label": "Read Our Story",
+            "link": "/pages/our-story"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

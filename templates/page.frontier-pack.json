@@ -1,0 +1,175 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "frontier_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "THE FRONTIER PACK",
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "Five signature essentials built as one rugged system for winter peaks, cold-water rivers, and the American wilderness. Coming Soon.",
+            "text_style": "subtitle"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "frontier_pack_details": {
+      "type": "frontier-pack-showcase",
+      "blocks": {
+        "item_1": {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Outerwear",
+            "title": "All-Weather Field Layer",
+            "description": "Rugged cold-weather protection built for mountain ridgelines, ski days, and shifting winter winds."
+          }
+        },
+        "item_2": {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Thermal",
+            "title": "Insulated Mid-Layer",
+            "description": "Breathable warmth designed for dawn river runs, chairlift climbs, and backcountry trails."
+          }
+        },
+        "item_3": {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Carry",
+            "title": "Expedition Daypack",
+            "description": "Heavy-duty weather-resistant pack engineered to haul daily gear from trailhead to summit."
+          }
+        },
+        "item_4": {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Hydration",
+            "title": "Insulated Trail Vessel",
+            "description": "Double-wall stainless steel vessel built to hold heat on winter peaks and chill in the desert."
+          }
+        },
+        "item_5": {
+          "type": "pack_item",
+          "settings": {
+            "category_tag": "Headwear",
+            "title": "Frontier Cold-Weather Beanie",
+            "description": "Heavyweight ribbed knit warmth finished with the signature Outdexo woven frontier patch."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ],
+      "settings": {
+        "status_badge": "STATUS: SOURCING & FULFILLMENT IN PROGRESS",
+        "heading": "WHAT'S INSIDE THE 5-ITEM PACK",
+        "heading_size": "h1",
+        "description": "<p>Every piece in the Frontier Pack is being carefully sourced and field-tested before we open orders. While individual Outdexo merchandise is available now, the complete 5-item pack remains unavailable for purchase until launch.</p>",
+        "header_alignment": "center",
+        "availability_heading": "Unavailable for Purchase — Early Access Open",
+        "availability_note": "Pricing and launch dates will be announced exclusively to our waitlist first. Reserve your spot to be notified the moment the Frontier Pack drops.",
+        "unavailable_label": "Unavailable for Purchase — Coming Soon",
+        "secondary_button_label": "Shop Individual Gear",
+        "secondary_button_link": "shopify://collections/all",
+        "show_waitlist_form": true,
+        "waitlist_label": "Get First Notification at Launch",
+        "waitlist_placeholder": "Enter your email address",
+        "waitlist_button_label": "Join Waitlist",
+        "color_scheme": "scheme-3",
+        "padding_top": 64,
+        "padding_bottom": 76
+      }
+    },
+    "frontier_faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why is the Frontier Pack not available for purchase yet?",
+            "icon": "question_mark",
+            "row_content": "<p>We are finalizing direct sourcing, quality testing, pricing, and fulfillment logistics to make sure the five-item Frontier Pack meets the durability standards of an established American outdoor brand.</p>",
+            "page": ""
+          }
+        },
+        "faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I buy individual Outdexo merchandise today?",
+            "icon": "check_mark",
+            "row_content": "<p>Yes. Our core collection of individual Outdexo apparel and outdoor essentials is available to order right now in our Shop All collection.</p>",
+            "page": ""
+          }
+        },
+        "faq_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How will I know when the Frontier Pack launches?",
+            "icon": "star",
+            "row_content": "<p>Sign up on the waitlist above. Waitlist members will receive early-access notification, finalized pricing, and first priority before the public release.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3"
+      ],
+      "settings": {
+        "caption": "FRONTIER PACK QUESTIONS",
+        "heading": "RELEASE & AVAILABILITY FAQ",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "frontier_hero",
+    "frontier_pack_details",
+    "frontier_faq"
+  ]
+}

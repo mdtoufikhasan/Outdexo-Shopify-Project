@@ -1,0 +1,280 @@
+{{ 'section-outdexo-footer.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} Outdexo Modern Architectural Footer {%- endcomment -%}
+<footer class="outdexo-mfooter">
+  {%- if section.settings.show_newsletter -%}
+    <div class="outdexo-mfooter__top">
+      <div class="outdexo-mfooter__container">
+        <div class="outdexo-mfooter__top-grid">
+          <div class="outdexo-mfooter__brand-col">
+            <div class="outdexo-mfooter__brand-row">
+              <img
+                src="{{ 'outdexo-logo.png' | asset_url }}"
+                alt="{{ shop.name | escape }}"
+                class="outdexo-mfooter__logo"
+                width="84"
+                height="59"
+                loading="lazy"
+              >
+            </div>
+
+            <h2 class="outdexo-mfooter__headline">
+              {{ section.settings.newsletter_heading | default: 'JOIN THE FRONTIER' | escape }}<span>.</span>
+            </h2>
+
+            {%- if section.settings.newsletter_subheading != blank -%}
+              <p class="outdexo-mfooter__lead">{{ section.settings.newsletter_subheading | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          <div class="outdexo-mfooter__newsletter-card">
+            {%- assign footer_form_id = 'OutdexoFooterNewsletter-' | append: section.id -%}
+            {%- form 'customer', id: footer_form_id, class: 'outdexo-mfooter__form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter,frontier-pack-waitlist">
+
+              <label class="outdexo-mfooter__nl-label" for="OutdexoNewsletterEmail-{{ section.id }}">
+                Early Access &amp; Field Dispatches
+              </label>
+
+              <div class="outdexo-mfooter__nl-row">
+                <input
+                  id="OutdexoNewsletterEmail-{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  class="outdexo-mfooter__input"
+                  value="{{ form.email }}"
+                  aria-required="true"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email address' | escape }}"
+                  required
+                >
+                <button type="submit" class="outdexo-mfooter__submit q-circle-btn bg-amberbrand" name="commit">
+                  Join Now &rarr;
+                </button>
+              </div>
+
+              {%- if form.posted_successfully? -%}
+                <p class="outdexo-mfooter__msg outdexo-mfooter__msg--success" tabindex="-1" autofocus>
+                  Welcome to Outdexo. You're on the list for early access &amp; Frontier Pack updates.
+                </p>
+              {%- endif -%}
+
+              {%- if form.errors -%}
+                <p class="outdexo-mfooter__msg outdexo-mfooter__msg--error">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}.
+                </p>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="outdexo-mfooter__main">
+    <div class="outdexo-mfooter__container">
+      <div class="outdexo-mfooter__grid">
+        {%- for block in section.blocks -%}
+          <div class="outdexo-mfooter__col" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <div class="outdexo-mfooter__col-head">
+                <span class="outdexo-mfooter__col-num">0{{ forloop.index }}</span>
+                <h3 class="outdexo-mfooter__col-title">{{ block.settings.heading | escape }}</h3>
+              </div>
+            {%- endif -%}
+
+            {%- case block.type -%}
+              {%- when 'link_list' -%}
+                {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
+                  <ul class="outdexo-mfooter__links">
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="outdexo-mfooter__link">{{ link.title | escape }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- elsif block.settings.fallback_links != blank -%}
+                  {%- assign rows = block.settings.fallback_links | newline_to_br | split: '<br />' -%}
+                  <ul class="outdexo-mfooter__links">
+                    {%- for row in rows -%}
+                      {%- assign trimmed = row | strip -%}
+                      {%- if trimmed != blank -%}
+                        {%- assign parts = trimmed | split: '|' -%}
+                        {%- assign label = parts[0] | strip -%}
+                        {%- assign url = parts[1] | default: '#' | strip -%}
+                        <li>
+                          <a href="{{ url }}" class="outdexo-mfooter__link">{{ label | escape }}</a>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+              {%- when 'contact_info' -%}
+                <div class="outdexo-mfooter__contact rte">
+                  {{ block.settings.content }}
+                </div>
+
+                <div class="outdexo-mfooter__pack-card">
+                  <span class="outdexo-mfooter__pack-tag">Coming Soon • Unavailable for Purchase</span>
+                  <h4 class="outdexo-mfooter__pack-title">The 5-Item Frontier Pack</h4>
+                  <a href="/pages/frontier-pack" class="outdexo-mfooter__pack-link">
+                    View Pack &amp; Join Waitlist &rarr;
+                  </a>
+                </div>
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="outdexo-mfooter__watermark" aria-hidden="true">OUTDEXO</div>
+
+  <div class="outdexo-mfooter__bottom">
+    <div class="outdexo-mfooter__container">
+      <div class="outdexo-mfooter__bottom-row">
+        <div class="outdexo-mfooter__legal">
+          <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. All rights reserved.</span>
+          {%- if section.settings.show_policy -%}
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <span class="outdexo-mfooter__dot" aria-hidden="true">&middot;</span>
+                <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_social -%}
+          {%- liquid
+            assign has_social_icons = true
+            if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
+              assign has_social_icons = false
+            endif
+          -%}
+          {%- if has_social_icons -%}
+            <div class="outdexo-mfooter__social">
+              {%- render 'social-icons', class: 'footer__list-social' -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if section.settings.payment_enable and shop.enabled_payment_types.size > 0 -%}
+          <div class="outdexo-mfooter__payments">
+            <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+            <ul class="list list-payment" role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li class="list-payment__item">
+                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Outdexo Footer",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter hero band",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "JOIN THE FRONTIER"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subheading",
+      "label": "Newsletter subheading",
+      "default": "Get early access to the 5-item Frontier Pack, winter gear releases, and stories from the American wilderness."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "label": "Show store policies",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SHOP"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        },
+        {
+          "type": "textarea",
+          "id": "fallback_links",
+          "label": "Fallback links",
+          "info": "One per line as Label | /url (used when no Shopify menu is selected)"
+        }
+      ]
+    },
+    {
+      "type": "contact_info",
+      "name": "Contact Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "CONTACT"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Contact details"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Outdexo Footer"
+    }
+  ]
+}
+{% endschema %}
